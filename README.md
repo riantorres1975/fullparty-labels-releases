@@ -24,30 +24,33 @@ Full Party Labels ayuda a gestionar productos que llegan sin código de barras o
 
 La aplicación de escritorio usa Electron, un servidor local FastAPI y un catálogo almacenado en Supabase PostgreSQL.
 
-## Novedades en la versión 2.7.0
+## Novedades en la versión 2.8.0
 
-La versión estable 2.7.1 incluye estas mejoras y corrige el error de arranque del instalador de la 2.7.0 en Windows de 64 bits. [Notas de la versión 2.7.1](https://github.com/riantorres1975/fullparty-labels-releases/releases/tag/v2.7.1)
+- Agrega la imagen del producto a la etiqueta y activa o desactiva su impresión desde la vista previa.
+- Guarda las medidas y las piezas por paquete en el producto. Puedes mostrarlas en la etiqueta y consultarlas al abrir la imagen.
+- Elige la impresora y la orientación, revisa el total de copias y envía etiquetas a la Brother QL-800 o abre un PDF.
+- Reimprime la última tanda con la cantidad que necesites por producto.
+- Registra y edita productos con un formulario más amplio, con un área para la foto y los campos de la etiqueta agrupados.
 
-- Busca por nombre o código y filtra por categoría o disponibilidad de imagen. La búsqueda admite nombres sin acentos y distintas formas de escribir las medidas. Si ingresas un código de barras completo de 8, 12 o 13 dígitos, busca una coincidencia exacta.
-- En modo **Admin**, abre **Editar producto**, escribe o escanea el nuevo código y selecciona **Guardar cambios**. La app necesita conexión para verificar que el código esté disponible.
-- Imprime desde la fila del producto o marca varios y elige **Imprimir selección**. La selección se conserva al cambiar de búsqueda o de página y las etiquetas mantienen el código registrado, incluidos los ceros iniciales.
-- Al cambiar de página, la app puede mostrar los productos disponibles en la copia local mientras consulta el servidor. También reutiliza las miniaturas guardadas y actualiza los registros que cambiaron en el catálogo local.
+[Notas de la versión](https://github.com/riantorres1975/fullparty-labels-releases/releases/tag/v2.8.0)
+
+## Etiqueta con imagen
+
+Abre **Nuevo producto** o **Editar producto** para cargar la imagen y registrar las medidas y las piezas por paquete. En **Imprimir**, activa **Imagen del producto** y los detalles que quieras incluir. Si desactivas el interruptor de imagen, la foto sigue guardada en el catálogo.
+
+![Etiqueta de 62 × 29 mm con una imagen en blanco y negro de un bastón navideño, medidas de 41 × 84 cm, 20 piezas por paquete, código de barras y precio](screenshots/2.8.0/01-etiqueta-con-imagen.png)
+
+*Etiqueta de demostración de 62 × 29 mm generada por la aplicación.*
 
 ## Capturas de la interfaz
 
-Capturas de la versión 2.7.0 con productos de demostración.
+### Vista previa e impresión
 
-### Catálogo de etiquetas
+![Ventana de impresión con controles de contenido, vista previa de la etiqueta, total de copias y selección de impresora](screenshots/2.8.0/02-imprimir.png)
 
-![Catálogo en modo Cajero con búsqueda, filtros por imagen y categoría y un botón de impresión por producto](screenshots/2.7.0/01-catalogo.png)
+### Nuevo producto
 
-### Edición de código de barras
-
-![Formulario Editar producto en modo Admin con el código actual y el campo para ingresar el código nuevo](screenshots/2.7.0/02-editar-codigo.png)
-
-### Impresión por lote
-
-![Ventana para generar el PDF de dos productos seleccionados con tres etiquetas por producto](screenshots/2.7.0/03-impresion-por-lote.png)
+![Formulario con campos para el código, el nombre y el precio, un panel para cargar la imagen y campos amplios para las medidas y las piezas por paquete](screenshots/2.8.0/03-nuevo-producto.png)
 
 ---
 
@@ -232,9 +235,9 @@ py -3.12 -m ruff check .
 corepack pnpm exec eslint main.js preload.js js/app.js js/modules/
 ```
 
-La versión 2.7.0 se validó con 123 pruebas automatizadas.
+La versión 2.8.0 se validó con 129 pruebas automatizadas.
 
-- 73 pruebas de Python para la API, la validación de datos, los códigos de barras y los PDF de etiquetas.
+- 79 pruebas de Python para la API, la validación de datos, los códigos de barras y los PDF de etiquetas.
 - 50 pruebas de frontend para la búsqueda de productos y otras utilidades compartidas.
 
 ---
@@ -362,7 +365,7 @@ Debe vivir en `.env.release`, que esta ignorado por git.
 
 ## Instalar en otra PC
 
-1. Abre la página de la versión que vas a instalar y descarga el archivo `Full-Party-Labels-Setup-<versión>.exe` en **Assets**.
+1. Abre la [versión estable más reciente](https://github.com/riantorres1975/fullparty-labels-releases/releases/latest) y descarga el archivo `Full-Party-Labels-Setup-<versión>.exe` en **Assets**.
 2. Ejecuta el instalador y abre la aplicación.
 3. Si estás configurando la app por primera vez, abre **Configuración → Importar .env** o copia el archivo a esta ubicación.
 
